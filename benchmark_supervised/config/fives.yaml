@@ -1,0 +1,45 @@
+model:
+  type: FR_UNet
+  args:
+    {}
+# loss: BCELoss, CE_DiceLoss, Soft_clDice, DiceLoss, 
+loss:
+  type: Soft_clDice
+  args:
+    {}
+
+dataset:
+  type: FIVES
+  path: /home/sdb_data/nnUNet-exp/109368532/FIVES_Dataset_Origin/train_3channel
+  split_dir: /home/s_03/Desktop/109368532/transfer/data/fives
+  args:
+    {}
+  
+optimizer:
+  type: Adam
+  args:
+    lr: 1e-4
+    weight_decay: 1e-5
+
+lr_scheduler:
+  type: CosineAnnealingLR
+  args:
+    T_max: 40
+    
+# Data config
+size: 512
+batch_size: 4
+random_seed: 23
+num_workers: 8
+epochs: 70
+save_dir: /home/s_03/Desktop/109368532/Benchmarking_Segmentation_Models/Retinal-Vessel-Segmentation-Benchmark-main/logs/FR_UNet_300/
+val_per_epochs: 1
+save_period: 5
+
+tensorboard: true
+threshold: 0.5
+threshold_low: 0.3
+DTI: false
+amp: true # automatic mixed precision
+tta: false
+CCC: false

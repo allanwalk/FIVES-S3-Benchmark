@@ -1,0 +1,36 @@
+# Model weights
+*.pth
+*.pt
+best_model.*
+checkpoint-*
+
+# Data
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.npy
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.eggs/
+
+# Logs
+logs/
+lightning_logs/
+*.pickle
+events.out.tfevents.*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude
+.claude/
